@@ -41,9 +41,12 @@ export default function MyReservations() {
     </div>
     <div className="reservation-grid">
       {items.map((item) => {
+        
         const deadline = item.categorie?.concert?.dateLimiteAnnulation;
         const canCancel = item.statut === "confirmee"
           && (!deadline || new Date() <= new Date(deadline));
+          console.log("Statut :", item.statut);
+console.log("Date limite :", deadline);
         const isCancelling = cancellingId === item._id;
 
         return <article className="reservation-card" key={item._id}>

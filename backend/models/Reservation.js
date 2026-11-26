@@ -35,11 +35,27 @@ const reservationSchema = new mongoose.Schema(
       default: () => crypto.randomBytes(5).toString("hex").toUpperCase(),
     },
 
-    statut: {
-      type: String,
-      enum: ["confirmee", "annulee"],
-      default: "confirmee",
-    },
+ statut: {
+  type: String,
+  enum: ["en_attente", "confirmee", "annulee", "expiree"],
+  default: "en_attente",
+},
+
+statutPaiement: {
+  type: String,
+  enum: ["non_paye", "en_attente", "paye", "echoue", "rembourse"],
+  default: "non_paye",
+},
+
+stripeSessionId: {
+  type: String,
+  default: null,
+},
+
+datePaiement: {
+  type: Date,
+  default: null,
+},
 
     // Indique si le billet a déjà été scanné à l'entrée
     ticketUtilise: {

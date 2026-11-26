@@ -482,3 +482,31 @@ td button:hover{background:#3a2948}
 #qr-reader img {
   filter: brightness(0) invert(1);
 }
+
+
+.btn-imprimer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 999px;
+  background: #cf8cf2;
+  color: #201426;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 22px #cf8cf244;
+}
+
+.btn-imprimer:hover {
+  background: #e0aafa;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #cf8cf266;
+}
+
+.btn-imprimer:active {
+  transform: scale(0.97);
+}

@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCancel from "./pages/PaymentCancel";
 import "./styles.css";
 import { AuthProvider } from "./context/AuthContext";
 import Layout from "./components/Layout";
@@ -37,6 +38,8 @@ function App() {
             <Route path="/reserver" element={<Reserve />} />
             <Route path="/mes-reservations" element={<MyReservations />} />
             <Route path="/ticket/:id" element={<Ticket />} />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
+<Route path="/payment-cancel" element={<PaymentCancel />} />
           </Route>
 
           <Route element={<ProtectedRoute admin />}>
@@ -56,20 +59,7 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>
-);
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>
-);
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
