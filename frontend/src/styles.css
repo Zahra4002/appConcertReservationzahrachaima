@@ -79,7 +79,211 @@ td button:hover{background:#3a2948}
 .ticket-corner-decoration {
   pointer-events: none;
 }
+/* =========================================
+   ADMIN SCAN TICKET - CONCERTIA
+========================================= */
 
+.admin-scan-container {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #211b2b, #17131f);
+  border: 1px solid #ffffff12;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px #0004;
+  text-align: center;
+}
+
+/* Titre */
+.admin-scan-container h1 {
+  font: 600 clamp(2rem, 4vw, 3rem) "Playfair Display", serif;
+  color: #f8f5ef;
+  margin: 0 0 15px;
+  letter-spacing: -0.04em;
+}
+
+/* Description */
+.admin-scan-container > p {
+  color: #aaa1b0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* Bouton lancer scanner */
+.admin-scan-container > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 999px;
+  background: #cf8cf2;
+  color: #201426;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 25px #cf8cf233;
+}
+
+.admin-scan-container > button:hover:not(:disabled) {
+  background: #e0aafa;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #cf8cf244;
+}
+
+.admin-scan-container > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Zone scanner QR */
+#qr-reader {
+  width: 100% !important;
+  max-width: 500px !important;
+  margin: 30px auto !important;
+  padding: 15px;
+  background: #15121e;
+  border: 1px solid #cf8cf244;
+  border-radius: 18px;
+  box-shadow: 0 0 35px #cf8cf211;
+  overflow: hidden;
+}
+
+/* Interface interne du scanner */
+#qr-reader__dashboard {
+  color: #f8f5ef !important;
+}
+
+#qr-reader__dashboard_section {
+  padding: 10px !}
+
+#qr-reader__dashboard_section_csr {
+  color: #d8cfdb !important;
+}
+
+/* Sélection caméra */
+#qr-reader select {
+  background: #211b2b !important;
+  color: #f8f5ef !important;
+  border: 1px solid #ffffff20 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+}
+
+/* Boutons scanner */
+#qr-reader button {
+  background: #cf8cf2 !important;
+  color: #201426 !important;
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 10px 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: 0.2s ease !important;
+}
+
+#qr-reader button:hover {
+  background: #e0aafa !important;
+  transform: translateY(-1px);
+}
+
+/* Ligne de séparation */
+#qr-reader hr {
+  border-color: #ffffff15 !important;
+}
+
+/* Texte scanner */
+#qr-reader span {
+  color: #d8cfdb;
+}
+
+/* Caméra */
+#qr-reader video {
+  border-radius: 12px !important;
+}
+
+/* Chargement */
+.admin-scan-container > p:last-of-type {
+  color: #cf8cf2;
+  font-weight: 600;
+  animation: scanPulse 1.2s infinite alternate;
+}
+
+@keyframes scanPulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESULTAT DU SCAN
+========================================= */
+
+.admin-scan-container > div[style] {
+  text-align: left;
+}
+
+/* Carte résultat */
+.admin-scan-container div[style*="background"] {
+  padding: 25px !important;
+  margin-top: 25px !important;
+  border-radius: 18px !important;
+  border: 1px solid #ffffff15;
+  box-shadow: 0 15px 40px #0003;
+}
+
+/* Titre résultat */
+.admin-scan-container div[style*="background"] h2 {
+  font: 600 1.8rem "Playfair Display", serif;
+  margin: 0 0 15px;
+}
+
+/* Texte résultat */
+.admin-scan-container div[style*="background"] p {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+/* Informations client */
+.admin-scan-container div[style*="background"] strong {
+  font-weight: 700;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+  .admin-scan-container {
+    margin: 15px 0;
+    padding: 22px 15px;
+    border-radius: 16px;
+  }
+
+  .admin-scan-container h1 {
+    font-size: 2.2rem;
+  }
+
+  #qr-reader {
+    padding: 8px;
+    margin: 20px auto !important;
+  }
+
+  .admin-scan-container > button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .admin-scan-container div[style*="background"] {
+    padding: 18px !important;
+  }
+}
 
 /* =================================
    ADMIN NOTIFICATIONS - DARK THEME
@@ -272,4 +476,9 @@ td button:hover{background:#3a2948}
     width: auto;
     max-height: 75vh;
   }
+}
+/* Icône du scanner QR Code en blanc */
+#qr-reader svg,
+#qr-reader img {
+  filter: brightness(0) invert(1);
 }

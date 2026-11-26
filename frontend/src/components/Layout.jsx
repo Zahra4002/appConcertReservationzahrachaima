@@ -15,7 +15,8 @@ export default function Layout() {
         ["/admin", "Dashboard"],
         ["/admin/reservations", "Réservations"],
         ["/admin/categories", "Concerts & tickets"],
-        ["/admin/users", "Utilisateurs"]
+        ["/admin/users", "Utilisateurs"],
+        ["/admin/scan", "Scanner un ticket"]
       ]
     : user
       ? [
